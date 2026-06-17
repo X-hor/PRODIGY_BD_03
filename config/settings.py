@@ -1,3 +1,4 @@
+from datetime import timedelta
 from pathlib import Path
 from decouple import config
 
@@ -7,8 +8,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY !
 SECRET_KEY = config('SECRET_KEY')
-DEBUG = config('DEBUG', default=False, cast=bool)
-# ALLOWED_HOSTS = [host.strip() for host in config('ALLOWED_HOSTS', default='').split(',') if host.strip()]
+DEBUG = config('DEBUG', default='False')
+ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -25,6 +26,7 @@ INSTALLED_APPS = [
     'drf_spectacular',
     # Local apps 
     'users',
+    'accounts',
 
 ]
 
@@ -117,11 +119,23 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # REST Framework Config
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
 }
 
+# JWT Config
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+}
 
+# drf-spectacular Config
 SPECTACULAR_SETTINGS = {
     'TITLE': 'Users CRUD API',
-    'DESCRIPTION': 'Task 01 - Backend Web Development Internship',
+    'DESCRIPTION': 'Task 03 - Backend Web Development Internship',
     'VERSION': '1.0.0',
 }
+
+# Custom User Model
+AUTH_USER_MODEL = 'accounts.User'

@@ -1,19 +1,11 @@
 {
   "info": {
-    "_postman_id": "7d65edce-c809-400c-bb20-4cb108bee64b",
-    "name": "PRODIGY_BD_01",
+    "_postman_id": "e0b2373f-3372-45e8-91aa-be72c006e630",
+    "name": "PRODIGY_BD_03",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "41757303"
   },
   "item": [
-    {
-      "name": "Create User",
-      "request": {
-        "method": "GET",
-        "header": []
-      },
-      "response": []
-    },
     {
       "name": "Get all users",
       "request": {
@@ -23,7 +15,7 @@
       "response": []
     },
     {
-      "name": "Update user",
+      "name": "User Register",
       "request": {
         "method": "GET",
         "header": []
@@ -31,7 +23,23 @@
       "response": []
     },
     {
-      "name": "Delete user",
+      "name": "User Login",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "User Profile",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Admin Dashboard",
       "request": {
         "method": "GET",
         "header": []
